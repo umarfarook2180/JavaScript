@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart To‑Do List — Filters & Stats</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <header class="app-header">
+    <h1>Smart To‑Do</h1>
+    <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle theme"
+      aria-label="Toggle light/dark theme">🌙</button>
+  </header>
+
+  <main class="layout">
+    <section class="left">
+      <form id="taskForm" autocomplete="off" class="add-form" aria-label="Add a new task">
+        <input id="taskInput" type="text" placeholder="Add a new task..." aria-label="Task title" />
+        <button type="submit" class="btn primary">Add</button>
+      </form>
+
+      <div class="filters" role="tablist" aria-label="Task filters">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+        <button class="filter-btn" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+      </div>
+
+      <p id="alert" class="alert" role="status" aria-live="polite"></p>
+
+      <ul id="taskList" class="task-list" aria-live="polite" aria-label="Tasks"></ul>
+      <p id="emptyState" class="empty">You’re all caught up!</p>
+    </section>
+
+    <aside class="stats" aria-label="Analytics sidebar">
+      <h2>Analytics</h2>
+      <ul>
+        <li><span>Total</span><strong id="statTotal">0</strong></li>
+        <li><span>Completed</span><strong id="statCompleted">0</strong></li>
+        <li><span>Pending</span><strong id="statPending">0</strong></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <small>Built with vanilla JS — inline edit, filters, stats, localStorage & theme toggle.</small>
+  </footer>
+</body>
+
+</html>

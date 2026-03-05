@@ -1,0 +1,278 @@
+/* ===== Base / Utilities ===== */
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #60a5fa;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+  --chip: #1f2937;
+  --border: #334155;
+}
+
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Inter, "Noto Sans", sans-serif;
+  background: linear-gradient(180deg, #0b1220, #0f172a 30%);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 1rem
+}
+
+header h1 {
+  margin: .2rem 0
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: .2rem
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1rem
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .25)
+}
+
+.card.full {
+  grid-column: 1 / -1
+}
+
+.footer {
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem 1rem
+}
+
+/* ===== Form ===== */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  margin-bottom: .9rem
+}
+
+label {
+  font-weight: 600
+}
+
+input,
+select {
+  background: #0b1220;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .7rem .8rem
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent
+}
+
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  gap: .6rem
+}
+
+.hint {
+  color: var(--muted)
+}
+
+.error {
+  color: #fca5a5;
+  min-height: 1em
+}
+
+.actions {
+  display: flex;
+  gap: .6rem
+}
+
+.btn {
+  background: #0b1220;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: .6rem .9rem;
+  border-radius: 8px;
+  cursor: pointer
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #001428;
+  font-weight: 700
+}
+
+.btn.danger {
+  border-color: transparent;
+  background: var(--danger);
+  color: white
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed
+}
+
+/* ===== Chips / Filters ===== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem
+}
+
+.chip {
+  background: var(--chip);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: .4rem .7rem;
+  border-radius: 999px;
+  cursor: pointer
+}
+
+.chip.active {
+  background: var(--accent);
+  color: #001428;
+  border-color: transparent
+}
+
+/* ===== Tags Input (Skill Tag UI) ===== */
+.tags-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .4rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0b1220
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  background: #0d2b17;
+  color: #dcfce7;
+  border: 1px solid #14532d;
+  padding: .25rem .5rem;
+  border-radius: 999px
+}
+
+.tag .remove {
+  background: transparent;
+  border: none;
+  color: #86efac;
+  cursor: pointer;
+  font-size: 14px
+}
+
+.tags-input input {
+  flex: 1;
+  min-width: 120px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  outline: none;
+  padding: .4rem
+}
+
+/* ===== Table ===== */
+.table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: .6rem
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 760px
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #0b1220;
+  padding: .75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border)
+}
+
+.table tbody td {
+  padding: .7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top
+}
+
+.table tbody tr:hover {
+  background: #0b1628
+}
+
+/* Action buttons */
+.action {
+  display: inline-flex;
+  gap: .4rem
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: #0b1220;
+  color: var(--text);
+  border-radius: 8px;
+  padding: .35rem .55rem;
+  cursor: pointer
+}
+
+.icon-btn.edit {
+  border-color: #14532d;
+  color: #86efac
+}
+
+.icon-btn.delete {
+  border-color: #3f1d1d;
+  color: #fecaca
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr
+  }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Skill Tracker Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="container">
+    <h1>Employee Skill Tracker Dashboard</h1>
+    <p class="subtitle">Track employees, skills, certifications, and export reports</p>
+  </header>
+
+  <main class="container grid">
+    <!-- Employee Registration Form -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Add / Edit Employee</h2>
+      <form id="employee-form" novalidate>
+        <input type="hidden" id="emp-id" />
+        <div class="form-row">
+          <label for="name">Full Name<span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" minlength="3" required placeholder="e.g., umar farook" />
+          <small class="error" id="err-name" role="alert"></small>
+        </div>
+        <div class="form-row">
+          <label for="email">Email<span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" required placeholder="name@company.com" />
+          <small class="error" id="err-email" role="alert"></small>
+        </div>
+        <div class="form-row">
+          <label for="dept">Department</label>
+          <select id="dept" name="dept">
+            <option>Engineering</option>
+            <option>HR</option>
+            <option>Sales</option>
+            <option>Finance</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="skills-input">Skills (press Enter to add)</label>
+          <div class="tags-input" id="skills-input" aria-describedby="skills-hint" tabindex="0"></div>
+          <small id="skills-hint" class="hint">Examples: HTML, CSS, JavaScript, Python, SQL</small>
+        </div>
+        <div class="form-row checkbox-row">
+          <input id="certified" name="certified" type="checkbox" />
+          <label for="certified">Certified?</label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="save-btn">Save Employee</button>
+          <button type="reset" class="btn" id="reset-btn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters + Stats -->
+    <aside class="card" aria-labelledby="filters-title">
+      <h2 id="filters-title">Filters & Stats</h2>
+      <div class="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="Engineering">Engineering</button>
+        <button class="chip" data-filter="HR">HR</button>
+        <button class="chip" data-filter="Sales">Sales</button>
+        <button class="chip" data-filter="Finance">Finance</button>
+        <button class="chip" data-filter="certified">Certified Only</button>
+      </div>
+      <ul class="stats" id="stats">
+        <li><strong>Total:</strong> <span id="stat-total">0</span></li>
+        <li><strong>Certified:</strong> <span id="stat-cert">0</span> | <strong>Non‑certified:</strong> <span
+            id="stat-noncert">0</span></li>
+        <li><strong>Most common skill:</strong> <span id="stat-top-skill">—</span></li>
+      </ul>
+      <div class="export">
+        <button id="download-csv" class="btn">Download Report (.csv)</button>
+        <br><br>
+        <button id="clear-storage" class="btn danger">Clear Saved Data</button>
+      </div>
+    </aside>
+    
+    <!-- Employee Table -->
+    <section class="card full" aria-labelledby="table-title">
+      <div class="table-head">
+        <h2 id="table-title">Employee List</h2>
+        <div class="search">
+          <input type="search" id="search" placeholder="Search by name, email, or skill…" aria-label="Search" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="employee-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Skills</th>
+              <th>Certified</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">Built with vanilla HTML, CSS, and JavaScript.</footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

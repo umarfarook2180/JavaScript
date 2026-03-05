@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Onboarding Quiz | TechNova</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="container" aria-live="polite">
+    <!-- Welcome Screen -->
+    <section id="welcome" class="view active" aria-labelledby="welcome-title">
+      <h1 id="welcome-title">Welcome to TechNova Onboarding Quiz</h1>
+      <p class="lead">Test your knowledge of our values, benefits, and security best practices. You will see feedback
+        after each answer.</p>
+      <button id="startBtn" class="btn primary" aria-label="Start Quiz">Start Quiz</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz" class="view" aria-labelledby="quiz-title" aria-hidden="true">
+      <header class="quiz-header">
+        <div class="progress" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressBar" class="progress-bar" style="width:0%"></div>
+        </div>
+        <div class="meta">
+          <span id="qCounter" class="counter" aria-live="polite">Question 1 of 5</span>
+          <span id="score" class="score" aria-live="polite">Score: 0</span>
+          <span id="timer" class="timer" aria-live="polite" title="Time elapsed">00:00</span>
+        </div>
+      </header>
+
+      <div id="questionWrap" class="card" role="group" aria-labelledby="questionText">
+        <h2 id="quiz-title" class="sr-only">Quiz</h2>
+        <h3 id="questionText" class="question">Question text</h3>
+        <div id="options" class="options" role="list"></div>
+        <p id="explanation" class="explanation" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result" class="view" aria-labelledby="result-title" aria-hidden="true">
+      <h2 id="result-title">Quiz Complete</h2>
+      <p id="finalScore" class="final-score">You scored 0 out of 5.</p>
+      <p id="finalMessage" class="final-message">Message here</p>
+      <div class="actions">
+        <button id="retakeBtn" class="btn" aria-label="Retake Quiz">Retake Quiz</button>
+      </div>
+    </section>
+
+    <!-- Audio (optional) -->
+    <audio id="sndCorrect" preload="auto" src="assets/sounds/correct.wav"></audio>
+    <audio id="sndWrong" preload="auto" src="assets/sounds/wrong.wav"></audio>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

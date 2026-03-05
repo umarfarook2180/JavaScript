@@ -1,0 +1,330 @@
+/* ==========================================
+   TechNova Onboarding Quiz — Nice UI Theme
+   Clean, modern, minimal, and accessible
+   ========================================== */
+
+/* ---------- Design Tokens ---------- */
+:root {
+  /* Base (dark by default; light via prefers-color-scheme) */
+  --bg-1: #0f172a;
+  /* slate-900 */
+  --bg-2: #1e293b;
+  /* slate-800 */
+  --text: #e5e7eb;
+  /* gray-200 */
+  --muted: #9aa3b2;
+  /* slate-400/300 */
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.14);
+
+  /* Accents */
+  --primary: #22c55e;
+  /* green-500 */
+  --primary-2: #86efac;
+  /* green-300 */
+  --primary-dark: #15803d;
+  /* green-700 */
+  --danger: #ef4444;
+  --focus: #60a5fa;
+
+  /* Effects */
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --shadow-lg: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 10px 24px -14px rgba(0, 0, 0, 0.45);
+
+  /* Typography scale */
+  --fs-xxs: 0.78rem;
+  --fs-xs: 0.86rem;
+  --fs-sm: 0.95rem;
+  --fs-md: 1.05rem;
+  --fs-lg: 1.22rem;
+  --fs-xl: 1.42rem;
+}
+
+/* Auto Light Mode (if OS prefers light) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-1: #f6f7fb;
+    --bg-2: #e9ecf3;
+    --text: #0f172a;
+    --muted: #576176;
+    --card: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 40px -22px rgba(15, 23, 42, 0.20);
+    --shadow-sm: 0 12px 26px -16px rgba(15, 23, 42, 0.18);
+  }
+}
+
+/* ---------- Resets & Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(34, 197, 94, 0.15), transparent 60%),
+    radial-gradient(900px 500px at 120% 10%, rgba(96, 165, 250, 0.12), transparent 55%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  display: grid;
+  place-items: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  animation: fadeIn 420ms ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: min(920px, 92vw);
+  padding: 1.2rem;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 72ch;
+  font-size: var(--fs-md);
+  line-height: 1.6;
+}
+
+/* ---------- Quiz Header ---------- */
+.quiz-header {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.counter,
+.score,
+.timer {
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- Progress ---------- */
+.progress {
+  width: 100%;
+  height: .65rem;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+  box-shadow: var(--shadow-sm) inset;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  transition: width .35s ease, filter .25s ease;
+  filter: saturate(1.05) brightness(1.02);
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-lg);
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Question ---------- */
+.question {
+  margin: .25rem 0 1rem;
+  line-height: 1.35;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: .1px;
+}
+
+/* ---------- Options ---------- */
+.options {
+  display: grid;
+  gap: .65rem;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  color: inherit;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    transform .1s ease,
+    background .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    filter .2s ease;
+  will-change: transform;
+}
+
+.option-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.5);
+}
+
+.option-btn:active {
+  transform: translateY(0);
+  filter: brightness(0.98);
+}
+
+.option-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.option-btn[disabled] {
+  opacity: .66;
+  cursor: not-allowed;
+}
+
+/* Correct/Wrong States */
+.option-btn.correct {
+  border-color: rgba(34, 197, 94, 0.95);
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.12));
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25) inset;
+}
+
+.option-btn.wrong {
+  border-color: rgba(239, 68, 68, 0.92);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.22), rgba(239, 68, 68, 0.12));
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22) inset;
+}
+
+.explanation {
+  min-height: 1.25rem;
+  color: var(--muted);
+  margin-top: .85rem;
+  font-size: var(--fs-sm);
+  font-style: italic;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  appearance: none;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: .9rem 1.15rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: .2px;
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s ease, background .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.6);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  border-color: var(--primary-dark);
+  color: #ffffff;
+}
+
+.btn.primary:hover {
+  filter: saturate(1.05) brightness(1.02);
+  transform: translateY(-3px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: .85rem;
+}
+
+/* ---------- Utilities ---------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 1px, 1px);
+  border: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .question {
+    font-size: var(--fs-lg);
+  }
+
+  .lead {
+    font-size: var(--fs-sm);
+  }
+
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+  }
+}
